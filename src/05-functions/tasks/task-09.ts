@@ -74,13 +74,55 @@ const patients: Patient[] = [
     }
 ];
 
-function getTotalPatients(data: Patient[]): Number {
+function getTotalPatients(data: Patient[]): number {
     return data.length;
 }
 
 function getAdmittedPatients(data: Patient[]): Patient[] {
     return data.filter(patient => patient.admitted === true);
-} 
+}
 
-function getDischargedPatients(data:
+function getDischargedPatients(data: Patient[]): Patient[] {
+    return data.filter(patient => patient.admitted === false);
+}
 
+function getDepartmentCount(data: Patient[], department: string): number {
+    return data.filter(patient => patient.department === department).length;
+}
+
+function getHighestBill(data: Patient[]): number {
+    return Math.max(...data.map(patient => patient.bill));
+}
+
+function getLowestBill(data: Patient[]): number {
+    return Math.min(...data.map(patient => patient.bill));
+}
+
+function getTotalRevenue(data: Patient[]): number {
+    return data.reduce((total, patient) => total + patient.bill, 0);
+}
+
+function getAverageBill(data: Patient[]): number {
+    return getTotalRevenue(data) / getTotalPatients(data);
+}
+
+function getAdmittedNames(data: Patient[]): string[] {
+    return getAdmittedPatients(data).map(patient => patient.name);
+}
+
+function printHospitalReport(data: Patient[]): void {
+    console.log("===== HOSPITAL DAILY REPORT =====");
+    console.log("Total Patients:", getTotalPatients(data));
+    console.log("Admitted Patients:", getAdmittedPatients(data).length);
+    console.log("Discharged Patients:", getDischargedPatients(data).length);
+    console.log("Pediatrics:", getDepartmentCount(data, "Pediatrics"));
+    console.log("Cardiology:", getDepartmentCount(data, "Cardiology"));
+    console.log("Orthopedics:", getDepartmentCount(data, "Orthopedics"));
+    console.log("Highest Bill: Rp" + getHighestBill(data));
+    console.log("Lowest Bill: Rp" + getLowestBill(data));
+    console.log("Average Bill: Rp" + getAverageBill(data));
+    console.log("Total Revenue: Rp" + getTotalRevenue(data));
+    console.log("Admitted Names:", getAdmittedNames(data).join(", "));
+}
+
+printHospitalReport(patients);

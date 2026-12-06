@@ -5,6 +5,7 @@
  * For example, when a student successfully registers for a course, the system can display a registration message.
  */
 
+
 function registerStudent(
     studentName: string,
     callback: (name: string) => void
@@ -14,16 +15,14 @@ function registerStudent(
     callback(studentName);
 }
 
-/** The school provides the callback: */
 function showRegistrationMessage(name: string): void {
     console.log(`${name} successfully registered.`);
 }
 
-/** show registration message */
-registerStudent(`John Cena`, showRegistrationMessage)
+function showWelcomeMessage(name: string): void {
+    console.log(`Welcome to our school, ${name}!`);
+}
 
-/** 
- * TASK:
- * create another function that display welcomming message for entire student!
- * Don't forget to implement callback function.
- * */
+registerStudent(`John Cena`, showRegistrationMessage);
+
+registerStudent(`John Cena`, showWelcomeMessage);

@@ -15,7 +15,7 @@ type CartItem = {
     product: string
     price: number
     quantity: number
-}
+} 
 
 const cart: CartItem[] = [
     {

@@ -1,13 +1,13 @@
 /**
  * A company wants to create an employee salary management system.
- * Each employee has:
+ * Each employee has :
  * - Employee ID
  * - Name
  * - Position
  * - Basic salary
  * - Performance bonus
  * 
- * for example:
+ * for example :
  * | Property     | Value            |
  * | ------------ | ---------------- |
  * | Employee ID  | EMP001           |
@@ -20,8 +20,8 @@
  * Student Tasks
  * - Create class Employee
  * - Use private properties for sensitive data such as:
- *   * private basicSalary: number;
- *   * private bonus: number;
+ *   * private basicSalary  : number;
+. *   * private bonus        : number;
  * - Create methods:
  *   * getBasicSalary()
  *   * setBasicSalary()
@@ -39,15 +39,16 @@
  * - Implement class with object
  */
 
+ 
 class Employee {
-  private basicSalary: number;
-  private bonus: number = 0;
+  private basicSalary : number;
+  private bonus       : number = 0;
 
   constructor(
-    public employeeID: string,
-    public name: string,
-    public position: string,
-    basicSalary: number
+    public employeeID : string,
+    public name       : string,
+    public position   : string,
+    basicSalary       : number
   ) {
     this.basicSalary = basicSalary;
   }
@@ -67,11 +68,11 @@ class Employee {
 
   addBonus(bonusAmount: number, callback: (message: string) => void): void {
     if (bonusAmount < 0) {
-      callback(" Bonus tidak boleh negatif!");
+      callback("Bonus tidak boleh negatif!");
       return;
     }
     this.bonus += bonusAmount;
-    callback(`✓ Bonus ditambah Rp${bonusAmount.toLocaleString("id-ID")}`);
+    callback(`Bonus ditambah Rp${bonusAmount.toLocaleString("id-ID")}`);
   }
 
   getTotalSalary(): number {
@@ -80,12 +81,12 @@ class Employee {
 
   showProfile(callback: (info: string) => void): void {
     const info = `
-ID: ${this.employeeID}
-Nama: ${this.name}
+ID    : ${this.employeeID}
+Nama  : ${this.name}
 Posisi: ${this.position}
 Gaji Pokok: Rp${this.basicSalary.toLocaleString("id-ID")}
-Bonus: Rp${this.bonus.toLocaleString("id-ID")}
-Total: Rp${this.getTotalSalary().toLocaleString("id-ID")}`;
+Bonus : Rp${this.bonus.toLocaleString("id-ID")}
+Total : Rp${this.getTotalSalary().toLocaleString("id-ID")}`;
     callback(info);
   }
 }

@@ -100,15 +100,14 @@ const book2 = new Book(
   310
 );
 
-// =============== TESTING BOOK 1 ===============
 console.log("\n--- TESTING BOOK 1: Harry Potter ---\n");
 
 book1.showInfo();
 
-console.log("Cek apakah tersedia?", book1.isAvailable());  // true
+console.log("Cek apakah tersedia?", book1.isAvailable());  
 
 console.log("\nMembaca buku...");
-book1.borrow();  // ✓ Berhasil dipinjam
+book1.borrow();  // ✓
 
 book1.showInfo();
 
@@ -139,6 +138,6 @@ console.log("\nKembalikan buku:");
 book2.returnBook();  // ✓ Berhasil dikembalikan
 
 console.log("Pinjam lagi:");
-book2.borrow();  // ✓ Berhasil dipinjam
+book2.borrow(); 
 
 book2.showInfo();

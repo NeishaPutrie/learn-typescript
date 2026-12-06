@@ -21,3 +21,34 @@ const scores = [92, 68, 84, 73, 95, 61, 88];
  * Instead of creating four separate loops, create a reusable function that receives a callback responsible for transforming a score.
  */
 
+
+function processScores(
+    scores: number[],
+    callback: (score: number) => string | number | boolean
+): (string | number | boolean)[] {
+    return scores.map(score => callback(score));
+}
+
+function checkPassed(score: number): boolean {
+    return score >= 70;
+}
+
+function convertGrade(score: number): string {
+    if (score >= 90) return "A";
+    if (score >= 80) return "B";
+    if (score >= 70) return "C";
+    return "D";
+}
+
+function addBonus(score: number): number {
+    return score + 5;
+}
+
+function checkExcellent(score: number): string {
+    return score > 90 ? "Excellent" : "Reguler";
+}
+
+console.log("Passed:", processScores(scores, checkPassed));
+console.log("Grades:", processScores(scores, convertGrade));
+console.log("Bonus Scores:", processScores(scores, addBonus));
+console.log("Performance:", processScores(scores, checkExcellent));
